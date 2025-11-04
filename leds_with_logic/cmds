@@ -1,0 +1,4 @@
+yosys -p "synth_ice40 -json leds.json" leds_with_logic.vh -f verilog
+nextpnr-ice40 --hx1k --json leds.json --pcf led.pcf --package vq100 --asc leds.asc
+icepack leds.asc leds.bin
+sudo iceprog leds.bin
